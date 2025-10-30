@@ -1,0 +1,22 @@
+﻿略称,正式名称,意味,概要 / 役割
+L2,Layer 2 (Data Link Layer),データリンク層,同じネットワーク内 (同じLAN) でMACアドレスを使って通信する層。スイッチが担当。
+L3,Layer 3 (Network Layer),ネットワーク層,ネットワークとネットワークをつなぐ層。IPアドレスを使う。ルータやL3スイッチが担当。
+MAC,Media Access Control Address,MACアドレス,ネットワーク機器に割り当てられた固有の番号。L2 で通信相手を判断する。
+IP,Internet Protocol Address,IPアドレス,ネットワーク上の住所。L3 で通信経路を決定する。
+VLAN,Virtual Local Area Network,仮想LAN,スイッチ上でネットワークを論理的に分割する仕組み。部門や用途でネットワークを分ける。
+SVI,Switch Virtual Interface,仮想インターフェース,L3スイッチ上で VLAN ごとに作る「ゲートウェイ」の仮想ポート。VLAN間通信の要。
+FW,Firewall,ファイアウォール,通信を許可/拒否する装置。AWSではSG/NACLがこの役割を分担。
+HSRP,Hot Standby Router Protocol,ホットスタンバイルータプロトコル,ゲートウェイ冗長化プロトコル（Cisco専用）。仮想IPを共有して自動切替を行う。
+VRRP,Virtual Router Redundancy Protocol,仮想ルータ冗長プロトコル,メーカー問わず使えるゲートウェイ冗長化プロトコル。HSRPの標準版。
+IGW,Internet Gateway,インターネットゲートウェイ,AWSで VPC をインターネットに繋ぐ“外の出入り口”。パブリックサブネットで使用。
+NAT,Network Address Translation,アドレス変換,プライベートIP → グローバルIP に変換して外部へ通信する仕組み。AWSでは NAT Gateway。
+SG,Security Group,セキュリティグループ,インスタンス（サーバ）単位の通信許可ルール。Stateful。
+NACL,Network Access Control List,ネットワークACL,サブネット単位の通信通過ルール。Stateless。返り通信も許可が必要。
+DX,Direct Connect,専用線接続サービス,AWSとオンプレを「物理的な閉域網」で接続する高速・安定回線。
+VPN,Virtual Private Network,仮想専用線,インターネット上に安全なトンネルを作る通信方式。DXのバックアップとして使う。
+BGP,Border Gateway Protocol,経路制御プロトコル,ネットワーク同士が「どの道を使えるか」を教え合う仕組み。DX+VPN冗長化の鍵。
+TGW,Transit Gateway,トランジットゲートウェイ,複数VPC・拠点をまとめる“ネットワークのハブ”。ルートテーブルで通信制御。
+VGW,Virtual Private Gateway,仮想プライベートゲートウェイ,VPC と VPN / DX を接続する AWS 側ルータ（TGW登場前によく使われた）。
+AS,Autonomous System,自律システム,インターネット上で一つの管理単位となるネットワークの集合。BGPで使う単位。
+MED,Multi Exit Discriminator,マルチ出口識別値,BGPで「どの出口を優先してほしいか」を相手に伝えるための値（小さい方が優先）。
+Local Pref,Local Preference,ローカル優先度,BGPで「自分のネットワーク内でどの経路を優先するか」を指定する値（大きい方が優先）。
